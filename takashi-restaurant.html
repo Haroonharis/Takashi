@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Takashi | تاكاشي — Abu Dhabi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Tajawal:wght@300;400;500;700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  :root {
+    --black: #0C0B09;
+    --dark: #141210;
+    --card: #1A1814;
+    --green: #2D4A2A;
+    --green-light: #3D6438;
+    --green-bright: #5A8A52;
+    --gold: #C8903A;
+    --gold-light: #E8B86A;
+    --cream: #F5EDD8;
+    --warm-white: #FAF5EC;
+    --grey: #8A8070;
+    --border: rgba(200,144,58,0.18);
+    --text-muted: #7A7060;
+  }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--black);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 3rem;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(12,11,9,0.96);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.7rem 3rem;
+  }
+  .nav-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1;
+  }
+  .nav-logo-en {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--cream);
+    letter-spacing: 0.05em;
+  }
+  .nav-logo-ar {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    direction: rtl;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: rgba(245,237,216,0.75);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-right { display: flex; align-items: center; gap: 1rem; }
+  .nav-order-btn {
+    background: var(--green);
+    color: var(--cream);
+    padding: 0.55rem 1.4rem;
+    border: 1px solid var(--green-bright);
+    border-radius: 2px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .nav-order-btn:hover { background: var(--green-light); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 70% 50%, rgba(45,74,42,0.35) 0%, transparent 55%),
+      radial-gradient(ellipse at 20% 80%, rgba(200,144,58,0.12) 0%, transparent 45%),
+      linear-gradient(160deg, #0C0B09 0%, #141210 100%);
+  }
+  .hero-image-wrap {
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 55%;
+    overflow: hidden;
+  }
+  .hero-image-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #0C0B09 0%, transparent 45%);
+    z-index: 2;
+  }
+  .hero-image-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, #0C0B09 0%, transparent 25%);
+    z-index: 2;
+  }
+  .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.75;
+    animation: slowZoom 12s ease-in-out infinite alternate;
+  }
+  @keyframes slowZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
+  }
+  .hero-content {
+    position: relative;
+    z-index: 5;
+    padding: 0 3rem;
+    max-width: 640px;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.3s ease forwards;
+  }
+  .hero-tag-line { width: 36px; height: 1px; background: var(--gold); }
+  .hero-tag-text {
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    color: var(--cream);
+    opacity: 0;
+    animation: fadeUp 0.9s 0.45s ease forwards;
+  }
+  .hero-title em {
+    display: block;
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-title-ar {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    color: rgba(245,237,216,0.4);
+    direction: rtl;
+    display: block;
+    margin-top: 0.3rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.55s ease forwards;
+  }
+  .hero-desc {
+    font-size: 1rem;
+    color: rgba(245,237,216,0.65);
+    line-height: 1.8;
+    margin-top: 1.5rem;
+    max-width: 420px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.65s ease forwards;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.8s ease forwards;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    padding: 0.85rem 2rem;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--cream);
+    padding: 0.85rem 2rem;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(245,237,216,0.25);
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    opacity: 0;
+    animation: fadeUp 0.9s 0.95s ease forwards;
+  }
+  .h-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .h-stat-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+  }
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 5;
+    opacity: 0;
+    animation: fadeUp 1s 1.4s ease forwards;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; } 50% { opacity: 1; }
+  }
+  .scroll-text {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* ─── MARQUEE ─── */
+  .marquee {
+    background: var(--green);
+    border-top: 1px solid rgba(90,138,82,0.3);
+    border-bottom: 1px solid rgba(90,138,82,0.3);
+    padding: 0.7rem 0;
+    overflow: hidden;
+  }
+  .marquee-track {
+    display: flex;
+    animation: marqueeAnim 22s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0 2rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream);
+  }
+  .marquee-sep { color: var(--gold-light); opacity: 0.7; }
+  @keyframes marqueeAnim {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ─── SHARED SECTIONS ─── */
+  .section { padding: 6rem 3rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.15;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ─── ABOUT ─── */
+  .about-section {
+    background: var(--dark);
+    padding: 6rem 3rem;
+  }
+  .about-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .about-images {
+    position: relative;
+    height: 520px;
+  }
+  .about-img-main {
+    position: absolute;
+    top: 0; left: 0;
+    width: 75%;
+    height: 80%;
+    object-fit: cover;
+    border-radius: 3px;
+  }
+  .about-img-secondary {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 55%;
+    height: 55%;
+    object-fit: cover;
+    border-radius: 3px;
+    border: 4px solid var(--dark);
+  }
+  .about-badge {
+    position: absolute;
+    top: 50%;
+    right: -20px;
+    transform: translateY(-50%);
+    background: var(--gold);
+    color: var(--black);
+    padding: 1.5rem 1.2rem;
+    text-align: center;
+    border-radius: 2px;
+    z-index: 3;
+    box-shadow: 0 10px 30px rgba(200,144,58,0.3);
+  }
+  .about-badge-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .about-badge-text {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+    display: block;
+  }
+  .about-content {}
+  .about-body {
+    color: rgba(245,237,216,0.65);
+    font-size: 0.95rem;
+    line-height: 1.9;
+    font-weight: 300;
+    margin-top: 1.2rem;
+  }
+  .about-highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .highlight-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: rgba(200,144,58,0.04);
+    transition: border-color 0.3s;
+  }
+  .highlight-item:hover { border-color: rgba(200,144,58,0.35); }
+
+  .highlight-title {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 0.2rem;
+    letter-spacing: 0.03em;
+  }
+  .highlight-text {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ─── MENU SHOWCASE ─── */
+  .menu-section {
+    background: var(--black);
+    padding: 6rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .menu-section::before {
+    content: 'MENU';
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 20vw;
+    font-weight: 900;
+    color: rgba(255,255,255,0.015);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+  }
+  .menu-header {
+    max-width: 1100px;
+    margin: 0 auto 3.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .menu-tabs {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .menu-tab {
+    padding: 0.55rem 1.3rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    border-right: 1px solid var(--border);
+    cursor: pointer;
+    font-family: 'Barlow', sans-serif;
+    transition: all 0.2s;
+  }
+  .menu-tab:last-child { border-right: none; }
+  .menu-tab.active, .menu-tab:hover {
+    background: var(--gold);
+    color: var(--black);
+  }
+  .menu-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .menu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s;
+    position: relative;
+  }
+  .menu-card:hover { transform: translateY(-5px); border-color: rgba(200,144,58,0.4); }
+  .menu-card-large { grid-column: span 2; }
+  .menu-img-wrap {
+    height: 220px;
+    overflow: hidden;
+    position: relative;
+  }
+  .menu-card-large .menu-img-wrap { height: 280px; }
+  .menu-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease;
+  }
+  .menu-card:hover .menu-img { transform: scale(1.05); }
+  .menu-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(12,11,9,0.8));
+  }
+  .menu-cat-badge {
+    position: absolute;
+    top: 0.8rem;
+    left: 0.8rem;
+    background: var(--green);
+    color: var(--cream);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 1px;
+    border: 1px solid rgba(90,138,82,0.5);
+  }
+  .menu-body { padding: 1.2rem 1.4rem 1.4rem; }
+  .menu-item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+  }
+  .menu-card-large .menu-item-name { font-size: 1.5rem; }
+  .menu-item-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-weight: 300;
+    margin-bottom: 1rem;
+  }
+  .menu-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    padding-top: 0.8rem;
+  }
+  .menu-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .menu-price span {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 400;
+    margin-left: 3px;
+  }
+  .menu-order-link {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(200,144,58,0.3);
+    padding-bottom: 1px;
+    transition: border-color 0.2s;
+  }
+  .menu-order-link:hover { border-color: var(--gold); }
+  .menu-all-wrap {
+    max-width: 1100px;
+    margin: 2.5rem auto 0;
+    text-align: center;
+  }
+  .btn-outline-gold {
+    display: inline-block;
+    padding: 0.85rem 2.4rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+    font-family: 'Barlow', sans-serif;
+  }
+  .btn-outline-gold:hover { background: var(--gold); color: var(--black); }
+
+  /* ─── FULL MENU SECTION ─── */
+  .full-menu-section {
+    background: var(--dark);
+    padding: 6rem 3rem;
+  }
+  .full-menu-inner { max-width: 1100px; margin: 0 auto; }
+  .full-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .full-menu-category {}
+  .fmc-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .fmc-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--cream);
+    letter-spacing: 0.03em;
+  }
+  .fmc-items { display: flex; flex-direction: column; gap: 0.5rem; }
+  .fmc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(200,144,58,0.06);
+  }
+  .fmc-item:last-child { border-bottom: none; }
+  .fmc-item-name {
+    font-size: 0.82rem;
+    color: rgba(245,237,216,0.8);
+    font-weight: 400;
+  }
+  .fmc-item-price {
+    font-size: 0.8rem;
+    color: var(--gold);
+    font-weight: 600;
+    white-space: nowrap;
+    margin-left: 1rem;
+    flex-shrink: 0;
+  }
+
+  /* ─── EXPERIENCE ─── */
+  .experience-section {
+    background: var(--green);
+    padding: 5rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .experience-section::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    border: 1px solid rgba(90,138,82,0.2);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .experience-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .exp-content {}
+  .exp-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+  .exp-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--gold-light); }
+  .exp-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.2;
+  }
+  .exp-title em { font-style: italic; color: var(--gold-light); }
+  .exp-body {
+    color: rgba(245,237,216,0.7);
+    font-size: 0.95rem;
+    line-height: 1.85;
+    font-weight: 300;
+    margin-top: 1.2rem;
+  }
+  .exp-features {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .exp-feat {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .exp-feat-dot {
+    width: 6px; height: 6px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .exp-feat-text {
+    font-size: 0.88rem;
+    color: rgba(245,237,216,0.8);
+  }
+  .exp-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(90,138,82,0.3);
+  }
+  .exp-stat-box {
+    background: rgba(45,74,42,0.6);
+    backdrop-filter: blur(10px);
+    padding: 2rem;
+    text-align: center;
+    transition: background 0.3s;
+  }
+  .exp-stat-box:hover { background: rgba(45,74,42,0.9); }
+  .exp-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .exp-stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,237,216,0.6);
+    margin-top: 0.5rem;
+  }
+  .exp-stat-desc {
+    font-size: 0.78rem;
+    color: rgba(245,237,216,0.4);
+    margin-top: 0.5rem;
+    line-height: 1.5;
+  }
+
+  /* ─── REVIEWS ─── */
+  .reviews-section {
+    background: var(--black);
+    padding: 6rem 3rem;
+  }
+  .reviews-inner { max-width: 1100px; margin: 0 auto; }
+  .reviews-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+  }
+  .rating-summary {
+    text-align: right;
+  }
+  .rating-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .rating-stars { color: var(--gold); font-size: 1.1rem; letter-spacing: 0.1em; margin: 0.3rem 0; }
+  .rating-count {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .review-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1.8rem;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .review-card:hover { border-color: rgba(200,144,58,0.3); }
+  .review-qs {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: var(--gold);
+    opacity: 0.15;
+    position: absolute;
+    top: 0.8rem;
+    right: 1.2rem;
+    line-height: 1;
+  }
+  .review-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 0.8rem; }
+  .review-text {
+    font-size: 0.85rem;
+    color: rgba(245,237,216,0.7);
+    line-height: 1.8;
+    font-style: italic;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+  }
+  .review-avatar {
+    width: 36px; height: 36px;
+    background: var(--green);
+    border: 1px solid rgba(90,138,82,0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--cream);
+    flex-shrink: 0;
+  }
+  .review-name {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--cream);
+  }
+  .review-meta {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-top: 0.15rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .review-google {
+    width: 14px; height: 14px;
+    background: white;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: #4285F4;
+  }
+
+  /* ─── LOCATION ─── */
+  .location-section {
+    background: var(--dark);
+    padding: 6rem 3rem;
+  }
+  .location-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .location-info {}
+  .location-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-top: 2rem;
+  }
+  .loc-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    transition: border-color 0.3s;
+  }
+  .loc-item:hover { border-color: rgba(200,144,58,0.3); }
+  .loc-icon {
+    width: 38px; height: 38px;
+    background: rgba(200,144,58,0.12);
+    border: 1px solid rgba(200,144,58,0.25);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .loc-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+  .loc-value {
+    font-size: 0.88rem;
+    color: var(--cream);
+    line-height: 1.5;
+  }
+  .location-map {
+    border-radius: 3px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    height: 100%;
+    min-height: 380px;
+  }
+  .location-map iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 380px;
+    display: block;
+    filter: grayscale(0.3) contrast(1.1);
+  }
+  .social-row {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+  }
+  .social-btn {
+    width: 38px; height: 38px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #070604;
+    border-top: 1px solid var(--border);
+    padding: 3.5rem 3rem 1.5rem;
+  }
+  .footer-top {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 2.5rem;
+  }
+  .footer-brand-en {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--cream);
+  }
+  .footer-brand-ar {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    direction: rtl;
+    display: block;
+    margin-top: 0.1rem;
+  }
+  .footer-tagline {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-top: 1rem;
+    max-width: 260px;
+  }
+  .footer-col-title {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 0.6rem; }
+  .footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.83rem;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 0 auto;
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-legal {
+    font-size: 0.72rem;
+    color: rgba(122,112,96,0.5);
+  }
+  .footer-ig {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <span class="nav-logo-en">Takashi</span>
+    <span class="nav-logo-ar">تاكاشي</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location">Find Us</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#menu" class="nav-order-btn">Order Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-image-wrap">
+    <img
+      class="hero-img"
+      src="https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8?w=1200&q=85"
+      alt="Grilled chicken charcoal"
+      onerror="this.src='https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1200&q=85'"
+    >
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag">
+      <span class="hero-tag-line"></span>
+      <span class="hero-tag-text">Abu Dhabi · Est. in Kasaragod</span>
+    </div>
+    <h1 class="hero-title">
+      Grilled
+      <em>To Perfection</em>
+    </h1>
+    <span class="hero-title-ar">تاكاشي</span>
+    <p class="hero-desc">
+      Legendary charcoal chicken and shawarma, now in Abu Dhabi. Crafted with the same secret masala spices that made us famous — smoky, bold, and utterly unforgettable.
+    </p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">Explore Menu</a>
+      <a href="#location" class="btn-secondary">Find Us</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="h-stat-num">4.8</div>
+        <div class="h-stat-label">Google Rating</div>
+      </div>
+      <div>
+        <div class="h-stat-num">158+</div>
+        <div class="h-stat-label">Reviews</div>
+      </div>
+      <div>
+        <div class="h-stat-num">AED 1</div>
+        <div class="h-stat-label">Starting From</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <div class="marquee-item">Chicken Charcoal <span class="marquee-sep">✦</span></div>
+    <div class="marquee-item">Takashi Shawaya <span class="marquee-sep">✦</span></div>
+    <div class="marquee-item">Shawarma <span class="marquee-sep">✦</span></div>
+    <div class="marquee-item">Fish Grill <span class="marquee-sep">✦</span></div>
+    <div class="marquee-item">Fresh Juices <span class="marquee-sep">✦</span></div>
+    <div class="marquee-item">Mandi Rice <span class="marquee-sep">✦</span></div>
+    <div class="marquee-item">Secret Masala <span class="marquee-sep">✦</span></div>
+    <div class="marquee-item">Dine In & Takeaway <span class="marquee-sep">✦</span></div>
+    <div class="marquee-item">Chicken Charcoal <span class="marquee-sep">✦</span></div>
+    <div class="marquee-item">Takashi Shawaya <span class="marquee-sep">✦</span></div>
+    <div class="marquee-item">Shawarma <span class="marquee-sep">✦</span></div>
+    <div class="marquee-item">Fish Grill <span class="marquee-sep">✦</span></div>
+    <div class="marquee-item">Fresh Juices <span class="marquee-sep">✦</span></div>
+    <div class="marquee-item">Mandi Rice <span class="marquee-sep">✦</span></div>
+    <div class="marquee-item">Secret Masala <span class="marquee-sep">✦</span></div>
+    <div class="marquee-item">Dine In & Takeaway <span class="marquee-sep">✦</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-grid">
+    <div class="about-images reveal">
+      <img
+        class="about-img-main"
+        src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=700&q=85"
+        alt="Charcoal grilled chicken"
+        onerror="this.src='https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=700&q=85'"
+      >
+      <img
+        class="about-img-secondary"
+        src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500&q=85"
+        alt="Shawarma wrap"
+        onerror="this.src='https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=500&q=85'"
+      >
+      <div class="about-badge">
+        <div class="about-badge-num">4.8★</div>
+        <span class="about-badge-text">Google<br>Rating</span>
+      </div>
+    </div>
+    <div class="about-content reveal reveal-delay-1">
+      <div class="eyebrow">Our Story</div>
+      <h2 class="section-title">Born in Kasaragod,<br><em>Loved in Abu Dhabi</em></h2>
+      <p class="about-body">
+        Takashi was born from a passion for authentic, smoky grilled flavours in Kasaragod — a city known for its exceptional food culture. Our secret masala blends and charcoal grilling techniques have been perfected over years of dedication, and now we've brought that same magic to the heart of Abu Dhabi.
+      </p>
+      <p class="about-body" style="margin-top:0.8rem">
+        From our signature charcoal chicken to hand-rolled shawarmas and fresh fish grill, every item on our menu tells the story of where we come from — bold, smoky, and full of heart.
+      </p>
+      <div class="about-highlights">
+        <div class="highlight-item">
+          
+          <div>
+            <div class="highlight-title">Secret Masala</div>
+            <div class="highlight-text">Proprietary spice blends unlike anything in the UAE</div>
+          </div>
+        </div>
+        <div class="highlight-item">
+          
+          <div>
+            <div class="highlight-title">Charcoal Grilled</div>
+            <div class="highlight-text">Real charcoal, real smoke, real flavour</div>
+          </div>
+        </div>
+        <div class="highlight-item">
+          
+          <div>
+            <div class="highlight-title">Fresh Daily</div>
+            <div class="highlight-text">All items prepared fresh every single day</div>
+          </div>
+        </div>
+        <div class="highlight-item">
+          
+          <div>
+            <div class="highlight-title">Warm Service</div>
+            <div class="highlight-text">Attentive, friendly, professional — always</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU SHOWCASE -->
+<section class="menu-section" id="menu">
+  <div class="menu-header reveal">
+    <div>
+      <div class="eyebrow">What We Serve</div>
+      <h2 class="section-title">Our <em>Signature</em> Dishes</h2>
+    </div>
+    <div class="menu-tabs">
+      <button class="menu-tab active" onclick="setMenuTab(this)">All</button>
+      <button class="menu-tab" onclick="setMenuTab(this)">Charcoal</button>
+      <button class="menu-tab" onclick="setMenuTab(this)">Shawarma</button>
+      <button class="menu-tab" onclick="setMenuTab(this)">Grill</button>
+    </div>
+  </div>
+
+  <div class="menu-grid">
+    <!-- Card 1 — Large -->
+    <div class="menu-card menu-card-large reveal">
+      <div class="menu-img-wrap">
+        <img class="menu-img"
+          src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=900&q=85"
+          alt="Charcoal Grilled Chicken"
+          onerror="this.src='https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=900&q=85'">
+        <div class="menu-img-overlay"></div>
+        <span class="menu-cat-badge">Signature</span>
+      </div>
+      <div class="menu-body">
+        <div class="menu-item-name">Takashi Charcoal Chicken</div>
+        <div class="menu-item-desc">Our most beloved dish — whole chicken marinated in our secret masala, grilled low and slow over real charcoal until perfectly charred and incredibly juicy.</div>
+        <div class="menu-footer">
+          <div class="menu-price">AED 24/44 <span>half / full</span></div>
+          <a href="#location" class="menu-order-link">Order Now →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="menu-card reveal reveal-delay-1">
+      <div class="menu-img-wrap">
+        <img class="menu-img"
+          src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=600&q=85"
+          alt="Shawarma"
+          onerror="this.src='https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&q=85'">
+        <div class="menu-img-overlay"></div>
+        <span class="menu-cat-badge">Fan Favourite</span>
+      </div>
+      <div class="menu-body">
+        <div class="menu-item-name">Takashi Special Shawarma</div>
+        <div class="menu-item-desc">Juicy, layered, and packed with flavour — our special shawarma is a standout in Abu Dhabi.</div>
+        <div class="menu-footer">
+          <div class="menu-price">AED 15</div>
+          <a href="#location" class="menu-order-link">Order Now →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="menu-card reveal">
+      <div class="menu-img-wrap">
+        <img class="menu-img"
+          src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=600&q=85"
+          alt="Mandi Rice"
+          onerror="this.src='https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&q=85'">
+        <div class="menu-img-overlay"></div>
+        <span class="menu-cat-badge">Mandi</span>
+      </div>
+      <div class="menu-body">
+        <div class="menu-item-name">Tornado Charcoal with Rice</div>
+        <div class="menu-item-desc">Charcoal chicken on fragrant mandi rice, served with lemon and our signature sauce.</div>
+        <div class="menu-footer">
+          <div class="menu-price">AED 29/52 <span>half / full</span></div>
+          <a href="#location" class="menu-order-link">Order Now →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="menu-card reveal reveal-delay-1">
+      <div class="menu-img-wrap">
+        <img class="menu-img"
+          src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&q=85"
+          alt="Grilled Fish"
+          onerror="this.src='https://images.unsplash.com/photo-1534482421-64566f976cfa?w=600&q=85'">
+        <div class="menu-img-overlay"></div>
+        <span class="menu-cat-badge">Fish Grill</span>
+      </div>
+      <div class="menu-body">
+        <div class="menu-item-name">Fish Grill</div>
+        <div class="menu-item-desc">Fresh seabream, sea bass or sherry, grilled to your liking. Priced at market rate for guaranteed freshness.</div>
+        <div class="menu-footer">
+          <div class="menu-price">APS <span>market price</span></div>
+          <a href="#location" class="menu-order-link">Enquire →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="menu-card reveal reveal-delay-2">
+      <div class="menu-img-wrap">
+        <img class="menu-img"
+          src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=85"
+          alt="Chicken Burger"
+          onerror="this.src='https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&q=85'">
+        <div class="menu-img-overlay"></div>
+        <span class="menu-cat-badge">Burger</span>
+      </div>
+      <div class="menu-body">
+        <div class="menu-item-name">Classic Zinger Burger</div>
+        <div class="menu-item-desc">Crispy spiced chicken, fresh lettuce, and our house sauce in a toasted sesame bun.</div>
+        <div class="menu-footer">
+          <div class="menu-price">AED 12</div>
+          <a href="#location" class="menu-order-link">Order Now →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="menu-card reveal reveal-delay-3">
+      <div class="menu-img-wrap">
+        <img class="menu-img"
+          src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=600&q=85"
+          alt="Fresh Juice"
+          onerror="this.src='https://images.unsplash.com/photo-1622597467836-f3285f2131b8?w=600&q=85'">
+        <div class="menu-img-overlay"></div>
+        <span class="menu-cat-badge">Drinks</span>
+      </div>
+      <div class="menu-body">
+        <div class="menu-item-name">Takashi Cocktail</div>
+        <div class="menu-item-desc">Our signature non-alcoholic fruit cocktail — mango, fresh fruit, and house syrup in a generous mug.</div>
+        <div class="menu-footer">
+          <div class="menu-price">AED 11</div>
+          <a href="#location" class="menu-order-link">Order Now →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="menu-all-wrap reveal">
+    <a href="#full-menu" class="btn-outline-gold">View Full Menu</a>
+  </div>
+</section>
+
+<!-- FULL MENU -->
+<section class="full-menu-section" id="full-menu">
+  <div class="full-menu-inner">
+    <div class="reveal">
+      <div class="eyebrow">Complete Offerings</div>
+      <h2 class="section-title">Full <em>Menu</em></h2>
+    </div>
+    <div class="full-menu-grid">
+
+      <!-- Chicken Charcoal -->
+      <div class="full-menu-category reveal">
+        <div class="fmc-header">
+          
+          <span class="fmc-title">Chicken Charcoal</span>
+        </div>
+        <div class="fmc-items">
+          <div class="fmc-item"><span class="fmc-item-name">Normal Charcoal</span><span class="fmc-item-price">22 / 39</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Pepper Charcoal</span><span class="fmc-item-price">23 / 42</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Green Chilli Charcoal</span><span class="fmc-item-price">23 / 42</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Takashi Charcoal</span><span class="fmc-item-price">23 / 42</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Takashi Peri Peri Charcoal</span><span class="fmc-item-price">24 / 44</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Takashi Honey Charcoal</span><span class="fmc-item-price">24 / 44</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Takashi Cheese Charcoal</span><span class="fmc-item-price">24 / 44</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Takashi Afghani Charcoal</span><span class="fmc-item-price">24 / 44</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Takashi Tornado Charcoal</span><span class="fmc-item-price">24 / 44</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Takashi Tawa Charcoal</span><span class="fmc-item-price">24 / 44</span></div>
+        </div>
+      </div>
+
+      <!-- Mandi / Shawaya & Sides -->
+      <div class="full-menu-category reveal reveal-delay-1">
+        <div class="fmc-header">
+          
+          <span class="fmc-title">Mandi with Rice</span>
+        </div>
+        <div class="fmc-items">
+          <div class="fmc-item"><span class="fmc-item-name">Normal Charcoal with Rice</span><span class="fmc-item-price">27 / 48</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Pepper Charcoal with Rice</span><span class="fmc-item-price">28 / 49</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Green Chilli Charcoal + Rice</span><span class="fmc-item-price">28 / 49</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Takashi Charcoal with Rice</span><span class="fmc-item-price">28 / 49</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Cheese Charcoal with Rice</span><span class="fmc-item-price">29 / 52</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Afghani Charcoal with Rice</span><span class="fmc-item-price">29 / 52</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Honey Chilli Charcoal + Rice</span><span class="fmc-item-price">29 / 52</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Tornado Charcoal with Rice</span><span class="fmc-item-price">29 / 52</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Peri Peri Charcoal with Rice</span><span class="fmc-item-price">29 / 52</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Takashi Special Wings + Rice</span><span class="fmc-item-price">29.00</span></div>
+        </div>
+        <div class="fmc-header" style="margin-top:1.5rem">
+          
+          <span class="fmc-title">Takashi Shawaya</span>
+        </div>
+        <div class="fmc-items">
+          <div class="fmc-item"><span class="fmc-item-name">Normal Shawaya</span><span class="fmc-item-price">19 / 32</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Peri Peri Shawaya</span><span class="fmc-item-price">20 / 34</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Masala Shawaya</span><span class="fmc-item-price">20 / 34</span></div>
+        </div>
+      </div>
+
+      <!-- Shawarma -->
+      <div class="full-menu-category reveal reveal-delay-2">
+        <div class="fmc-header">
+          
+          <span class="fmc-title">Shawarma</span>
+        </div>
+        <div class="fmc-items">
+          <div class="fmc-item"><span class="fmc-item-name">Takashi Shawarma</span><span class="fmc-item-price">7.00</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Takashi Mexican Shawarma</span><span class="fmc-item-price">8.00</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Takashi Cheese Shawarma</span><span class="fmc-item-price">8.50</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Takashi Mexican Cheese Shawarma</span><span class="fmc-item-price">10.00</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Takashi Arab Shawarma</span><span class="fmc-item-price">14.50</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Takashi Burger Shawarma</span><span class="fmc-item-price">14.50</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Takashi Special Shawarma</span><span class="fmc-item-price">15.00</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Takashi Plate Shawarma</span><span class="fmc-item-price">18.50</span></div>
+        </div>
+        <div class="fmc-header" style="margin-top:1.5rem">
+          
+          <span class="fmc-title">Fish Grill</span>
+        </div>
+        <div class="fmc-items">
+          <div class="fmc-item"><span class="fmc-item-name">Seabream</span><span class="fmc-item-price">APS</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Sea Bass</span><span class="fmc-item-price">APS</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Sherry</span><span class="fmc-item-price">APS</span></div>
+        </div>
+      </div>
+
+      <!-- Wings & Sides -->
+      <div class="full-menu-category reveal">
+        <div class="fmc-header">
+          
+          <span class="fmc-title">Wings & Sides</span>
+        </div>
+        <div class="fmc-items">
+          <div class="fmc-item"><span class="fmc-item-name">French Fries</span><span class="fmc-item-price">7.00</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Wedges</span><span class="fmc-item-price">8.00</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Cheese Fries</span><span class="fmc-item-price">8.50</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Loaded Fries</span><span class="fmc-item-price">10 / 14</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Nuggets</span><span class="fmc-item-price">12.00</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Takashi Special Wings</span><span class="fmc-item-price">19.50</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Takashi Peri Peri Wings</span><span class="fmc-item-price">19.50</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Takashi Honey Chilli Wings</span><span class="fmc-item-price">19.50</span></div>
+        </div>
+      </div>
+
+      <!-- Burgers & Bread -->
+      <div class="full-menu-category reveal reveal-delay-1">
+        <div class="fmc-header">
+          
+          <span class="fmc-title">Burgers</span>
+        </div>
+        <div class="fmc-items">
+          <div class="fmc-item"><span class="fmc-item-name">Classic Chicken Burger</span><span class="fmc-item-price">7.50</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Classic Beef Burger</span><span class="fmc-item-price">8.50</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Classic Zinger Burger</span><span class="fmc-item-price">12.00</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Fiery Zinger Burger</span><span class="fmc-item-price">13.50</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Egg Poratta</span><span class="fmc-item-price">4.50</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Chicken Poratta</span><span class="fmc-item-price">5.50</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Zinger Poratta</span><span class="fmc-item-price">7.50</span></div>
+        </div>
+        <div class="fmc-header" style="margin-top:1.5rem">
+          
+          <span class="fmc-title">Bread</span>
+        </div>
+        <div class="fmc-items">
+          <div class="fmc-item"><span class="fmc-item-name">Poratta</span><span class="fmc-item-price">1.50</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Nool Poratta</span><span class="fmc-item-price">2.00</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Wheat Poratta</span><span class="fmc-item-price">2.00</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Cylon Poratta</span><span class="fmc-item-price">2.50</span></div>
+        </div>
+      </div>
+
+      <!-- Drinks -->
+      <div class="full-menu-category reveal reveal-delay-2">
+        <div class="fmc-header">
+          
+          <span class="fmc-title">Fresh Juice</span>
+        </div>
+        <div class="fmc-items">
+          <div class="fmc-item"><span class="fmc-item-name">Lime Juice</span><span class="fmc-item-price">6.00</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Mint Lime Juice</span><span class="fmc-item-price">7.00</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Orange Juice</span><span class="fmc-item-price">8.00</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Watermelon Juice</span><span class="fmc-item-price">8.00</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Pineapple Juice</span><span class="fmc-item-price">8.00</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Pomegranate Juice</span><span class="fmc-item-price">8.00</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Raw Mango Juice</span><span class="fmc-item-price">10.00</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Takashi Cocktail</span><span class="fmc-item-price">11.00</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Takashi Sp. Cocktail</span><span class="fmc-item-price">12.50</span></div>
+        </div>
+        <div class="fmc-header" style="margin-top:1.5rem">
+          
+          <span class="fmc-title">Beverages</span>
+        </div>
+        <div class="fmc-items">
+          <div class="fmc-item"><span class="fmc-item-name">Tea (All Varieties)</span><span class="fmc-item-price">1 / 2</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Coffee (All Varieties)</span><span class="fmc-item-price">2 / 3</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Alokozay Cola (All)</span><span class="fmc-item-price">3.00</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Water 500ml</span><span class="fmc-item-price">1.50</span></div>
+          <div class="fmc-item"><span class="fmc-item-name">Water 1.5L</span><span class="fmc-item-price">2.50</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience-section">
+  <div class="experience-inner">
+    <div class="exp-content reveal">
+      <div class="exp-eyebrow">Why Takashi</div>
+      <h2 class="exp-title">More Than a<br><em>Restaurant</em></h2>
+      <p class="exp-body">
+        Every visit to Takashi is an experience — the crackle of charcoal, the aroma of our masala spices, and the warmth of service that feels like home. Whether you dine in or take away, we promise the same quality and passion in every bite.
+      </p>
+      <div class="exp-features">
+        <div class="exp-feat">
+          <div class="exp-feat-dot"></div>
+          <span class="exp-feat-text">Charcoal grilled fresh to order, never pre-cooked</span>
+        </div>
+        <div class="exp-feat">
+          <div class="exp-feat-dot"></div>
+          <span class="exp-feat-text">Unique masala spices from Kasaragod — unavailable elsewhere</span>
+        </div>
+        <div class="exp-feat">
+          <div class="exp-feat-dot"></div>
+          <span class="exp-feat-text">Affordable pricing from AED 1 per person</span>
+        </div>
+        <div class="exp-feat">
+          <div class="exp-feat-dot"></div>
+          <span class="exp-feat-text">Spacious dine-in with plenty of parking</span>
+        </div>
+        <div class="exp-feat">
+          <div class="exp-feat-dot"></div>
+          <span class="exp-feat-text">Rated 4.8/5 across 158+ Google reviews</span>
+        </div>
+      </div>
+    </div>
+    <div class="exp-stats reveal reveal-delay-1">
+      <div class="exp-stat-box">
+        <div class="exp-stat-num">4.8</div>
+        <div class="exp-stat-label">Google Rating</div>
+        <div class="exp-stat-desc">158+ verified reviews from happy diners</div>
+      </div>
+      <div class="exp-stat-box">
+        <div class="exp-stat-num">AED 1</div>
+        <div class="exp-stat-label">Starting Price</div>
+        <div class="exp-stat-desc">Great food without breaking the bank</div>
+      </div>
+      <div class="exp-stat-box">
+        <div class="exp-stat-num">5★</div>
+        <div class="exp-stat-label">Food Score</div>
+        <div class="exp-stat-desc">Consistently rated 5/5 for food quality</div>
+      </div>
+      <div class="exp-stat-box">
+        <div class="exp-stat-num">5★</div>
+        <div class="exp-stat-label">Service Score</div>
+        <div class="exp-stat-desc">Warm, attentive, and professional team</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="reviews-inner">
+    <div class="reviews-header reveal">
+      <div>
+        <div class="eyebrow">What People Say</div>
+        <h2 class="section-title">Customer <em>Reviews</em></h2>
+      </div>
+      <div class="rating-summary">
+        <div class="rating-big">4.8</div>
+        <div class="rating-stars">★★★★★</div>
+        <div class="rating-count">158 reviews on Google</div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+
+      <div class="review-card reveal">
+        <div class="review-qs">"</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">One of the best places for shawarma and shawaya in the UAE. Their special shawarma is incredibly juicy and delicious. The service is another big reason we keep coming back — very warm, attentive, and professional. Excellent food and outstanding hospitality. Highly recommended!</p>
+        <div class="review-author">
+          <div class="review-avatar">A</div>
+          <div>
+            <div class="review-name">Verified Diner</div>
+            <div class="review-meta"><span class="review-google">G</span> Google Review · Dine In · AED 1–50</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card reveal reveal-delay-1">
+        <div class="review-qs">"</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">I'm so happy to see my favorite restaurant from Kasaragod now open in Abu Dhabi! Their unique grill masala and shawarma spices are absolutely delicious — unlike anything I've tasted here before. The flavor is rich, smoky, and full of that special touch. This is a must-try spot. Every bite reminded me of why they are so popular back home.</p>
+        <div class="review-author">
+          <div class="review-avatar">K</div>
+          <div>
+            <div class="review-name">Kasaragod Local</div>
+            <div class="review-meta"><span class="review-google">G</span> Google Review · Dine In · Dinner</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card reveal reveal-delay-2">
+        <div class="review-qs">"</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">From the soup and salads to the shawaya and all the accompaniments, everything is top-notch. Their charcoal chicken stands out from anywhere else in Abu Dhabi. Plenty of parking and no wait time. A true gem of a restaurant — we'll be back every week.</p>
+        <div class="review-author">
+          <div class="review-avatar">M</div>
+          <div>
+            <div class="review-name">Regular Diner</div>
+            <div class="review-meta"><span class="review-google">G</span> Google Review · Dine In · Food: 5 Service: 5</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location-section" id="location">
+  <div class="location-inner">
+    <div class="location-info reveal">
+      <div class="eyebrow">Visit Us</div>
+      <h2 class="section-title">Find <em>Takashi</em></h2>
+      <div class="location-details">
+        <div class="loc-item">
+          <div class="loc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div>
+            <div class="loc-label">Address</div>
+            <div class="loc-value">Mohamed Bin Zayed City<br>ME10, Abu Dhabi, UAE</div>
+          </div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div>
+            <div class="loc-label">Opening Hours</div>
+            <div class="loc-value">Open Daily<br>Lunch & Dinner — check with us for hours</div>
+          </div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 010 6H9"/></svg></div>
+          <div>
+            <div class="loc-label">Parking</div>
+            <div class="loc-value">Plenty of parking available on site</div>
+          </div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+          <div>
+            <div class="loc-label">Price Range</div>
+            <div class="loc-value">AED 1–50 per person<br>Dine In &amp; Takeaway available</div>
+          </div>
+        </div>
+      </div>
+      <div class="social-row" style="margin-top:1.5rem">
+        <a href="https://www.instagram.com/takashi.abudhabi" target="_blank" class="social-btn" title="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://wa.me/971" target="_blank" class="social-btn" title="WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a href="mailto:takashiabudhabi@gmail.com" class="social-btn" title="Email">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="location-map reveal reveal-delay-1">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3632.1234567!2d54.5304!3d24.3641!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5e6738e0a70001%3A0x0!2sMohamed%20Bin%20Zayed%20City%2C%20Abu%20Dhabi!5e0!3m2!1sen!2sae!4v1700000000000!5m2!1sen!2sae"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Takashi Restaurant Abu Dhabi">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <span class="footer-brand-en">Takashi</span>
+      <span class="footer-brand-ar">تاكاشي</span>
+      <p class="footer-tagline">Legendary charcoal chicken, shawarma, and grills. Born in Kasaragod, now grilling in Abu Dhabi. Every bite tells a story.</p>
+      <div class="social-row" style="margin-top:1.2rem">
+        <a href="https://www.instagram.com/takashi.abudhabi" target="_blank" class="social-btn" title="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://wa.me/971" target="_blank" class="social-btn" title="WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a href="mailto:takashiabudhabi@gmail.com" class="social-btn" title="Email">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Menu</div>
+      <ul class="footer-links">
+        <li><a href="#full-menu">Chicken Charcoal</a></li>
+        <li><a href="#full-menu">Shawarma</a></li>
+        <li><a href="#full-menu">Mandi & Rice</a></li>
+        <li><a href="#full-menu">Fish Grill</a></li>
+        <li><a href="#full-menu">Burgers</a></li>
+        <li><a href="#full-menu">Drinks</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Visit</div>
+      <ul class="footer-links">
+        <li><a href="#location">Location</a></li>
+        <li><a href="#location">Hours</a></li>
+        <li><a href="#location">Parking</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Follow Us</div>
+      <ul class="footer-links">
+        <li><a href="https://www.instagram.com/takashi.abudhabi" target="_blank">@takashi.abudhabi</a></li>
+        <li><a href="#">Google Reviews</a></li>
+        <li><a href="#">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-legal">© 2026 Takashi Restaurant Abu Dhabi. All rights reserved.</p>
+    <p class="footer-ig">@takashi.abudhabi</p>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Scroll reveal
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) el.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // Menu tabs
+  function setMenuTab(btn) {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
